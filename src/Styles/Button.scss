@@ -1,1 +1,76 @@
+button {
+  border-radius: 10px;
+  border: none;
+  padding: 10px 15px;
+  background-color: var(--white);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: rgba(9, 30, 66, 0.25) 0px 4px 8px -2px,
+    rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;
+}
 
+.button-basket {
+  background: var(--green);
+  font-size: 8px;
+  padding: 10px;
+  color: var(--white);
+  font-weight: bold;
+}
+
+.button-validation {
+  background: var(--orange);
+  font-size: 12px;
+  padding: 10px;
+  color: var(--white);
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.button-clear {
+  font-size: 12px;
+  padding: 10px 8px;
+  color: var(--white);
+  font-weight: bold;
+  background-color: var(--redwine);
+  margin-top: 10px;
+}
+
+.button-header {
+  padding: 10px;
+  font-size: 12px;
+  width: 180px;
+}
+
+.button-logout {
+  background-color: var(--redwine);
+  color: var(--white);
+  font-size: 12px;
+  width: 180px;
+}
+
+@media (max-width: 900px) {
+  .button-header,
+  .button-logout {
+    padding: 10px;
+    font-size: 8px;
+    width: 100px;
+  }
+  .button-basket {
+    font-size: 8px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .button-validation {
+    font-size: 8px;
+    width: 100px;
+  }
+
+  .button-clear {
+    font-size: 8px;
+    width: 100px;
+  }
+}
