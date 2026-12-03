@@ -3,10 +3,10 @@ import { CartProvider} from "./Context/BasketContext";
 import { useState } from "react";
 import Basket from "./Components/Basket.jsx";
 import Button from "./Components/Button.jsx";
-/* import CardList from "./Components/CardList.jsx";
-import Filters from "./Components/Filters.jsx";
+import CardList from "./Components/CardList.jsx";
+/* import Filters from "./Components/Filters.jsx";
 import OrderAdmin from "./Components/OrderAdmin.jsx"; */
-import ProductsCard from "./Components/ProductCard.jsx";
+import ProductCard from "./Components/ProductCard.jsx";
 import Header from "./Components/Header.jsx";
 import Footer from "./Components/Footer.jsx";
 /* import Login from "./Pages/Login.jsx";
@@ -33,10 +33,10 @@ const App =() => {
                 <Routes>
                     <Route path="/basket" element={<Basket/>}/>
                     <Route path="/button" element={<Button/>}/>
- {/*                    <Route path="/cardlist" element={<CardList/>}/>
-                    <Route path="/filters" element={<Filters/>}/>
+                    <Route path="/cardlist" element={<CardList/>}/>
+{/*                     <Route path="/filters" element={<Filters/>}/>
                     <Route path="/orderadmin" element={<OrderAdmin/>}/> */}
-                    <Route path="/productscard" element={<ProductsCard/>}/>
+                    <Route path="/productcard" element={<ProductCard/>}/>
                 </Routes>
                 
                 <Footer/>
