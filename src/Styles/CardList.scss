@@ -1,0 +1,17 @@
+.card-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    width: 60%;
+    padding: 20px;
+    gap: 20px;
+}
+
+@media (max-width: 700px) {
+    .card-list {
+        width: 100%;
+        padding: 20px 0 200px 0;
+    }
+}

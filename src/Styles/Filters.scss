@@ -1,0 +1,20 @@
+.filters {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.sticky-categories {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    overflow-y: scroll;
+    height: 100vh;
+    box-sizing: border-box;
+    scrollbar-width: none;
+}
+
+.category {
+    background-color: var(-- redwine);
+    
+}
