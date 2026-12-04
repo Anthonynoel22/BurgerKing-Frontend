@@ -12,7 +12,52 @@
         rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset;
 
     img {
-        wi
+        width: 140px;
+        height: 140px;
     }
 
+    h2 {
+        font-size: 16px;
+        text-align: center;
+        line-height: 1.2;
+        text-transform: uppercase;
+    }
+
+    p {
+        font-size: 18px;
+    }
+}
+
+.product-card:hover {
+    background-color: var(--redwine);
+    color: var(--white);
+}
+
+@media (max-width: 900px) {
+
+    .product-card {
+        width: 100px;
+        height: 200px;
+
+        img {
+            width: 100px;
+            height: 100px;
+        }
+
+        h2 {
+            font-size: 12px;
+        }
+
+        p {
+            font-size: 12px;
+        }
+    }
+}
+
+@media(max-width: 600px) {
+
+    .product-card:hover {
+        background-color: var(--white);
+        color: var(--black);
+    }
 }
