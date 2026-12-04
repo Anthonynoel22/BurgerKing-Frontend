@@ -4,7 +4,7 @@ import axios from "axios";
 import CardList from "../Components/CardList.jsx";
 import Basket from "../Components/Basket.jsx";
 import Filters from "../Components/Filters.jsx";
-// import "../Styles/Home.scss";
+import "../Styles/Home.scss";
 import "../Styles/Color.scss";
 
 const Home = () => {

@@ -1,4 +1,6 @@
 import ProductCard from "../Components/ProductCard.jsx";
+import "../Styles/CardList.scss";
+import "../Styles/Color.scss";
 
 
 const CardList = ({ products }) => {

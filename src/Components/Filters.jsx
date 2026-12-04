@@ -1,7 +1,5 @@
-
+import "../Styles/Filters.scss";
 import "../Styles/Color.scss";
-
-
 
 const Filters = ({ products, onFilter, selectedCategory }) => {
      // extraction de toutes les catégories des produits, élimine les doublons à l'aide de Set, puis les transforme en un tableau de catégories uniques
@@ -36,3 +34,4 @@ const Filters = ({ products, onFilter, selectedCategory }) => {
 };
 
 export default Filters
+

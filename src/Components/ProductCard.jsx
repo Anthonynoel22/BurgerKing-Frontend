@@ -1,6 +1,7 @@
 import { useCart } from "/src/Context/BasketContext.jsx";
 
-
+import "../Styles/ProductCard.scss";
+import "../Styles/Color.scss";
 
 import logo from "../assets/BurgerKing.jpg";
 import Button from "../Components/Button.jsx";
