@@ -10,7 +10,7 @@ import Cookies from "js-cookie";
 
 const Header = ({ onOpenLoginModal }) => {
     const navigate = useNavigate();
-    const location = useLocation;
+    const location = useLocation();
 
     const token = Cookies.get("token");
 

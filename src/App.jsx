@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { CartProvider} from "./Context/BasketContext";
+import { CartProvider} from "./Context/BasketContext.jsx";
 import { useState } from "react";
 import Header from "./Components/Header.jsx";
 import Home from "./Pages/Home.jsx";

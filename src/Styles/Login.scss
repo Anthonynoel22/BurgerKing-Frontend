@@ -1,0 +1,40 @@
+.modalStyle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    
+    h2 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+    
+    input {
+        padding: 8px;
+        margin-right: 30px;
+        margin-bottom: 30px;
+    }
+    
+    button {
+        margin-right: 20px;
+        
+    }
+}
+
+.modalContentStyle {
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 8px;
+    max-width: 400px;
+}
+
+.error-message {
+    color: var(--red);
+    margin-bottom: 10px;
+}

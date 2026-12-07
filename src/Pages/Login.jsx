@@ -57,7 +57,7 @@ const Login = ({ onClose}) => {
                     {errorMessage ? (
                         <p className="error-message">{errorMessage}</p>
                     ) : null}
-                    <Button text="Se conncter" type="basket" />
+                    <Button text="Se connecter" type="basket" />
                     <Button text="Annuler" type="basket" onClick={onClose} />
                 </form>
             </div>
