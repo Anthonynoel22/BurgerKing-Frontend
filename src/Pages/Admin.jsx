@@ -61,6 +61,81 @@ const Admin = () => {
             console.log(error.message);
             setLoading(false);
         }
+    };
+
+    const handleGoBackToOrderDetails = (orderId) => {
+        navigate(`/order/${orderId}`);
+    };
+
+    const orderInpreparation = orders.filter(
+        (order) => order.status === "En cours de préparation"
+    );
+    const ordersOnWaiting = orders.filter(
+        (order) => order.status === "Prête à être récupérée"
+    );
+    const ordersFinished = orders.filter((order) => order.status === "Terminée");
+
+    const handleDeleteCompletedOrders = async () => {
+        setLoading(true);
+        try {
+            await axios.delete(`${import.meta.env.VITE_API_URL}/orders/completed`, {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+            setOrders((prevOrders) => 
+                prevOrders.filter((order) => order.status !== "Terminée")
+            );
+        } catch (error) {
+            console.error(
+                "Erreur lors de la suppression des commandes terminées :",
+                error
+            );
+            setLoading(false);
+        }
+    };
+
+    if (loading) {
+        return <div>Chargement...</div>;
     }
 
-}
+    return (
+        <div className="admin">
+            <OrderAdmin
+                type="en cours de préparation"
+                text="prête"
+                nextStatus="Prête à être récupérée"
+                orders={orderInpreparation}
+                handleStatusUpdate={handleStatusUpdate}
+                handleGoBackToOrderDetails={handleGoBackToOrderDetails}
+            />
+            <OrderAdmin
+                type="prête à être récupérée"
+                text="terminée"
+                nextStatus="Terminée"
+                orders={ordersOnWaiting}
+                handleStatusUpdate={handleStatusUpdate}
+                handleGoBackToOrderDetails={handleGoBackToOrderDetails}
+            />
+            <button
+                className="order-button-finish"
+                onClick={() => setShowCompleteOrders(!showCompleteOrders)}
+            >
+                {showCompleteOrders
+                    ? "Masquer les commandes terminées"
+                    : "Afficher les commandes terminées"}
+            </button>
+            {showCompleteOrders && (
+                <OrderAdmin
+                    type="terminée"
+                    orders={ordersFinished}
+                    handleDeleteCompletedOrders={handleDeleteCompletedOrders}
+                    handleGoBackToOrderDetails={handleGoBackToOrderDetails}
+                />
+            )}
+        </div>
+    );
+};
+
+export default Admin;
+

@@ -5,7 +5,7 @@ import Header from "./Components/Header.jsx";
 import Home from "./Pages/Home.jsx";
 import Footer from "./Components/Footer.jsx";
 import Login from "./Pages/Login.jsx";
-// import Admin from "./Pages/Admin.jsx";
+import Admin from "./Pages/Admin.jsx";
 // import Order from "./Pages/Order.jsx";
 
 import "./App.css";
@@ -30,6 +30,7 @@ const App =() => {
                 
                 <Routes>
                     <Route path="/" element={<Home/>}/>
+                    <Route path="/admin" element={<Admin/>} />
                 </Routes>
                 {isModalOpen && <Login onClose={handleCloseLoginModal} />}
                 <Footer/>
