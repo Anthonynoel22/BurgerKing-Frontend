@@ -1,0 +1,90 @@
+.order-admin {
+    h1 {
+        font-size: 26px;
+        margin-bottom: 40px;
+    }
+
+    ul {
+        margin-bottom: 20px;
+        display: flex;
+        flex-wrap: wrap;
+
+        button {
+            margin-bottom: 20px;
+            background-color: var(--redwine);
+            color: var(--white);
+        }
+    }
+}
+
+.order-admin-details {
+    background-color: var(--lightorange);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    width: 300px;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow:
+        rgba(0, 0, 0, 0.2) 0px 12px 28px 0px,
+        rgba(0, 0, 0, 0.1) 0px 2px 4px 0px,
+        rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset;
+
+    p {
+        margin-bottom: 20px;
+    }
+    span {
+        color: var(--redwine);
+        font-weight: 500;
+    }
+}
+
+.order-admin-items {
+    flex-direction: column;
+
+    li {
+        margin-bottom: 10px;
+        text-align: center;
+        color: var(--white);
+        font-size: 20px;
+    }
+}
+
+.order-button-finish {
+    width: 300px;
+    background-color: var(--lightgreen);
+    margin-bottom: 20px;
+}
+
+.order-button-delete {
+    width: 300px;
+    background-color: var(--redwine);
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.order-admin-infos {
+    display: flex;
+    justify-content: space-between;
+
+    .icon-more-infos {
+        font-size: 20px;
+        color: var(--redwine);
+        cursor: pointer;
+    }
+}
+
+.order-done {
+    background-color: var(--lightgreen);
+}
+
+.order-waiting {
+    background-color: var(--yellow);
+}
+
+.no-order {
+    margin-bottom: 40px;
+    margin-top: 20px;
+}
