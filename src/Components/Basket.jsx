@@ -37,7 +37,7 @@ const Basket = () => {
                 orderData,
             );
             clearCart();
-            navigate(`/order/${response.data.order.id}`);
+            navigate(`/order/${response.data.order._id}`);
         } catch (error) {
             console.error(
                 "Erreur lors de la validation de la commande :",
