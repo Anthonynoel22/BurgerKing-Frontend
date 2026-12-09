@@ -7,7 +7,7 @@ import Cookies from "js-cookie";
 import "../Styles/Color.scss";
 import "../Styles/Login.scss";
 
-const Login = ({ onClose}) => {
+const Login = ({ onClose }) => {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [errorMessage, setErrorMessage] = useState("");
@@ -18,15 +18,15 @@ const Login = ({ onClose}) => {
         event.preventDefault();
         try {
             const response = await axios.post(
-                `${import.meta.env.Vite_API_URL}/user/login`,
+                `${import.meta.env.VITE_API_URL}/user/login`,
                 {
-                    username:username,
-                    password:password,
-                }
+                    username: username,
+                    password: password,
+                },
             );
             if (response.data.token) {
-                Cookies.set("token", response.data.token, {expires: 7});
-                navigate("/Admin", {replace: true});
+                Cookies.set("token", response.data.token, { expires: 7 });
+                navigate("/Admin", { replace: true });
                 onClose();
             }
         } catch (error) {
@@ -42,7 +42,7 @@ const Login = ({ onClose}) => {
             <div className="modalContentStyle">
                 <h2>Se connecter</h2>
                 <form onSubmit={handleSubmit}>
-                    <input 
+                    <input
                         onChange={(event) => setUsername(event.target.value)}
                         placeholder="Username"
                         type="username"
@@ -50,8 +50,8 @@ const Login = ({ onClose}) => {
                     />
                     <input
                         onChange={(event) => setPassword(event.target.value)}
-                        placeholder="Password"
-                        type="mot de passe"
+                        placeholder="Mot de passe"
+                        type="password"
                         required
                     />
                     {errorMessage ? (
