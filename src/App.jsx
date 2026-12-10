@@ -3,10 +3,11 @@ import { CartProvider} from "./Context/BasketContext.jsx";
 import { useState } from "react";
 import Header from "./Components/Header.jsx";
 import Home from "./Pages/Home.jsx";
-import Footer from "./Components/Footer.jsx";
 import Login from "./Pages/Login.jsx";
 import Admin from "./Pages/Admin.jsx";
 import Order from "./Pages/Order.jsx";
+import Forbidden from "./Pages/Forbidden.jsx";
+import Footer from "./Components/Footer.jsx";
 
 import "./App.css";
 
@@ -30,10 +31,11 @@ const App =() => {
                 
                 <Routes>
                     <Route path="/" element={<Home/>}/>
-                    <Route path="/admin" element={<Admin/>} />
-                    <Route path="/order/:id" element={<Order/>} />
+                    <Route path="/admin" element={<Admin/>}/>
+                    <Route path="/order/:id" element={<Order/>}/>
+                    <Route path="/403" element={<Forbidden/>}/>
                 </Routes>
-                {isModalOpen && <Login onClose={handleCloseLoginModal} />}
+                {isModalOpen && <Login onClose={handleCloseLoginModal}/>}
                 <Footer/>
                 </div>
             </Router>

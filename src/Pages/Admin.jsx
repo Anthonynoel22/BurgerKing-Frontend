@@ -6,10 +6,10 @@ import OrderAdmin from "../Components/OrderAdmin.jsx";
 import "../Styles/Admin.scss";
 import "../Styles/Color.scss";
 
-
 const Admin = () => {
     const [orders, setOrders] = useState([]);
-    const [loading, setLoading] = useState(false);
+    const [initialLoading, setInitialLoading] = useState(true);
+    const [actionLoading, setActionLoading] = useState(false);
     const [showCompleteOrders, setShowCompleteOrders] = useState(false);
 
     const navigate = useNavigate();
@@ -17,49 +17,57 @@ const Admin = () => {
 
     useEffect(() => {
         const fetchOrders = async () => {
-            setLoading(true);
             try {
                 const response = await axios.get(
                     `${import.meta.env.VITE_API_URL}/orders`,
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`,
-                        },
-                    }
+                    { headers: { Authorization: `Bearer ${token}` } }
                 );
                 setOrders(response.data.orders);
-                setLoading(false);
             } catch (error) {
                 console.log(error.message);
-                setLoading(false);
-                
+            } finally {
+                setInitialLoading(false);
             }
         };
         fetchOrders();
-    },[token]);
-    
+    }, [token]);
 
     const handleStatusUpdate = async (orderId, newStatus) => {
-        setLoading(true);
+        setActionLoading(true);
         try {
             await axios.put(
                 `${import.meta.env.VITE_API_URL}/order/${orderId}`,
-                { status : newStatus },
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
-                }
+                { status: newStatus },
+                { headers: { Authorization: `Bearer ${token}` } }
             );
-            setLoading(false);
-            setOrders((prevOrders) => 
-                prevOrders.map((order) => 
-                    order._id === orderId ? {...order, status: newStatus } : order
+            setOrders((prevOrders) =>
+                prevOrders.map((order) =>
+                    order._id === orderId ? { ...order, status: newStatus } : order
                 )
             );
         } catch (error) {
             console.log(error.message);
-            setLoading(false);
+        } finally {
+            setActionLoading(false);
+        }
+    };
+
+    const handleDeleteCompletedOrders = async () => {
+        setActionLoading(true);
+        try {
+            await axios.delete(`${import.meta.env.VITE_API_URL}/orders/completed`, {
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            setOrders((prevOrders) =>
+                prevOrders.filter((order) => order.status !== "Terminée")
+            );
+        } catch (error) {
+            console.error(
+                "Erreur lors de la suppression des commandes terminées :",
+                error
+            );
+        } finally {
+            setActionLoading(false);
         }
     };
 
@@ -75,32 +83,14 @@ const Admin = () => {
     );
     const ordersFinished = orders.filter((order) => order.status === "Terminée");
 
-    const handleDeleteCompletedOrders = async () => {
-        setLoading(true);
-        try {
-            await axios.delete(`${import.meta.env.VITE_API_URL}/orders/completed`, {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-            });
-            setOrders((prevOrders) => 
-                prevOrders.filter((order) => order.status !== "Terminée")
-            );
-        } catch (error) {
-            console.error(
-                "Erreur lors de la suppression des commandes terminées :",
-                error
-            );
-            setLoading(false);
-        }
-    };
-
-    if (loading) {
+    if (initialLoading) {
         return <div>Chargement...</div>;
     }
 
     return (
         <div className="admin">
+            {actionLoading && <p>Mise à jour en cours...</p>}
+
             <OrderAdmin
                 type="en cours de préparation"
                 text="prête"
@@ -138,4 +128,3 @@ const Admin = () => {
 };
 
 export default Admin;
-
