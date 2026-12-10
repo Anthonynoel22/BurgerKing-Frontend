@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { CartProvider} from "./Context/BasketContext.jsx";
 import { useState } from "react";
 import Header from "./Components/Header.jsx";
+import ProtectedRoute from "./Components/ProtectedRoute.jsx";
 import Home from "./Pages/Home.jsx";
 import Login from "./Pages/Login.jsx";
 import Admin from "./Pages/Admin.jsx";
@@ -32,7 +33,7 @@ const App =() => {
                 
                 <Routes>
                     <Route path="/" element={<Home/>}/>
-                    <Route path="/admin" element={<Admin/>}/>
+                    <Route path="/admin" element={<ProtectedRoute> <Admin/> </ProtectedRoute>}/>
                     <Route path="/order/:id" element={<Order/>}/>
                     <Route path="/403" element={<Forbidden/>}/>
                     <Route path="*" element={<NotFound/>}/>
