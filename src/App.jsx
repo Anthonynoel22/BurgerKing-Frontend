@@ -7,6 +7,7 @@ import Login from "./Pages/Login.jsx";
 import Admin from "./Pages/Admin.jsx";
 import Order from "./Pages/Order.jsx";
 import Forbidden from "./Pages/Forbidden.jsx";
+import NotFound from "./Pages/NotFound.jsx";
 import Footer from "./Components/Footer.jsx";
 
 import "./App.css";
@@ -34,6 +35,7 @@ const App =() => {
                     <Route path="/admin" element={<Admin/>}/>
                     <Route path="/order/:id" element={<Order/>}/>
                     <Route path="/403" element={<Forbidden/>}/>
+                    <Route path="*" element={<NotFound/>}/>
                 </Routes>
                 {isModalOpen && <Login onClose={handleCloseLoginModal}/>}
                 <Footer/>

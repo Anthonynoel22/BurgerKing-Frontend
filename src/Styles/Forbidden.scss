@@ -1,4 +1,12 @@
 .forbidden-main {
+    font-size: 40px;
     text-align: center;
     padding: 20rem;
+}
+
+@media (max-width: 600px) {
+
+    .forbidden-main {
+        font-size: 30px;
+    }
 }

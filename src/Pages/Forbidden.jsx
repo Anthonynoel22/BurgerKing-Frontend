@@ -6,7 +6,7 @@ function Forbidden() {
         <div className="forbidden-main">
             <h1>403</h1>
             <h2>Page interdite</h2>
-            <p>L'acceès à cette page est interdit</p>
+            <p>L'accès à cette page est interdite</p>
             <Link to="/">Retour à l'accueil</Link>
         </div>
     );
