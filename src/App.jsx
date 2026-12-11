@@ -3,6 +3,7 @@ import { CartProvider} from "./Context/BasketContext.jsx";
 import { useState } from "react";
 import Header from "./Components/Header.jsx";
 import ProtectedRoute from "./Components/ProtectedRoute.jsx";
+import ScrollToTop from "./Components/ScrollToTop.jsx";
 import Home from "./Pages/Home.jsx";
 import Login from "./Pages/Login.jsx";
 import Admin from "./Pages/Admin.jsx";
@@ -28,6 +29,7 @@ const App =() => {
     return (
             <CartProvider>
             <Router>
+                <ScrollToTop/>
                 <div className="app-container">
                 <Header onOpenLoginModal={handleOpenLoginModal}/>
                 
