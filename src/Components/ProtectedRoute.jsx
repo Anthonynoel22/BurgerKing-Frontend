@@ -3,7 +3,7 @@ import Cookies from "js-cookie";
 
 const ProtectedRoute = ({ children }) => {
     const token = Cookies.get("token");
-    return token ? children : <Navigate to="/login" replace />
+    return token ? children : <Navigate to="/403" replace />
 };
 
 export default ProtectedRoute;
