@@ -10,7 +10,7 @@ const Filters = ({ products, onFilter, selectedCategory }) => {
     return(
         <div className="filters">
             <div className="stycky-categories">
-                {uniqueCategories.map((category, index) => {
+                {uniqueCategories.map((category, index) => (
                     <div
                         className="category"
                         key={index}
@@ -24,7 +24,7 @@ const Filters = ({ products, onFilter, selectedCategory }) => {
                     >
                         <p>{category}</p>
                     </div>
-                })}
+                ))}
                 <div onClick={() => onFilter(null)} className="category">
                     <p>Tout afficher</p>
                 </div>
