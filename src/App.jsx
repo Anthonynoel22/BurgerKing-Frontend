@@ -35,7 +35,7 @@ const App =() => {
                     <Route path="/" element={<Home/>}/>
                     <Route path="/admin" element={<ProtectedRoute> <Admin/> </ProtectedRoute>}/>
                     <Route path="/order/:id" element={<Order/>}/>
-                    <Route path="/403" element={<Forbidden/>}/>
+                    <Route path="/403" element={<Forbidden onOpenLoginModal={handleOpenLoginModal}/>}/>
                     <Route path="*" element={<NotFound/>}/>
                 </Routes>
                 {isModalOpen && <Login onClose={handleCloseLoginModal}/>}

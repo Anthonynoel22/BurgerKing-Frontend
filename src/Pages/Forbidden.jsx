@@ -1,13 +1,15 @@
-import { Link } from "react-router-dom";
 import "../Styles/Forbidden.scss";
 
-function Forbidden() {
+function Forbidden( {onOpenLoginModal }) {
     return (
         <div className="forbidden-main">
             <h1>403</h1>
             <h2>Page interdite</h2>
-            <p>L'accès à cette page est interdite</p>
-            <Link to="/">Retour à l'accueil</Link>
+            <p>
+                L'accès à cette page est interdite <br />
+                Connecter vous pour il accéder
+            </p>
+            <button type="button" onClick={onOpenLoginModal}>Se connecter</button>
         </div>
     );
 }
